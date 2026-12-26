@@ -1,3 +1,9 @@
+## 0.6.19 (2026-12-26)
+
+### Refactor
+
+- drop python3.9 from publish workflow (#244)
+
 ## 0.6.18 (2026-12-26)
 
 ### Refactor
