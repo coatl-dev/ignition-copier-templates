@@ -1,3 +1,9 @@
+## 0.7.0 (2026-12-27)
+
+### Feat
+
+- add provenance option for trusted publishing (#246)
+
 ## 0.6.20 (2026-12-27)
 
 ### Refactor
