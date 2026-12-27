@@ -121,23 +121,29 @@ use_sourcery:
   help: Use sourcery?
   default: yes
 
+provenance:
+  type: bool
+  help: Publish with PyPI provenance using GitHub Trusted Publishing?
+  default: "{{ project_license != 'LicenseRef-Proprietary' }}"
+  when: "{{ project_type != 'ignition' }}"
+
 upload_registry:
   type: bool
   help: Will this project be uploaded to a Python repository? (E.g. PyPI, Azure Artifacts)
-  default: "{{ project_license != 'LicenseRef-Proprietary' }}"
-  when: "{{ project_type != 'ignition' }}"
+  default: "{{ true if provenance else project_license != 'LicenseRef-Proprietary' }}"
+  when: "{{ project_type != 'ignition' and not provenance }}"
 
 registry_url:
   type: str
   help: The repository (package index) URL to upload the package to.
   default: https://upload.pypi.org/legacy/
-  when: "{{ upload_registry and project_type != 'ignition'}}"
+  when: "{{ upload_registry and project_type != 'ignition' and not provenance }}"
 
 registry_username:
   type: str
   help: The username to authenticate to the repository (package index) as.
   default: __token__
-  when: "{{ upload_registry and project_type != 'ignition' }}"
+  when: "{{ upload_registry and project_type != 'ignition' and not provenance }}"
 
 # Copier metadata
 _min_copier_version: "9"
