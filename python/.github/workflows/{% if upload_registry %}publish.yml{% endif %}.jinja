@@ -23,18 +23,30 @@ jobs:
     uses: coatl-dev/workflows/.github/workflows/pypi-upload.yml@5274e5fa48b728d711b98eab7c4261c60feec4fa # v7.1.10
     with:
       python-version: '2.7'
+{%- if provenance %}
+      provenance: true
+{%- else %}
       url: '{{ registry_url }}'
       username: '{{ registry_username }}'
+{%- endif %}
+{%- if not provenance %}
     secrets:
       password: ${% raw %}{{ secrets.SECRET_TOKEN_OR_PASSWORD }}{% endraw %}
+{%- endif %}
 
   pypi-publish-stubs:
     needs: [tox-package, tox-stubs]
     uses: coatl-dev/workflows/.github/workflows/pypi-upload.yml@5274e5fa48b728d711b98eab7c4261c60feec4fa # v7.1.10
     with:
       python-version: '3.12'
+{%- if provenance %}
+      provenance: true
+{%- else %}
       url: '{{ registry_url }}'
       username: '{{ registry_username }}'
+{%- endif %}
       working-directory: 'stubs'
+{%- if not provenance %}
     secrets:
       password: ${% raw %}{{ secrets.SECRET_TOKEN_OR_PASSWORD }}{% endraw %}
+{%- endif %}
