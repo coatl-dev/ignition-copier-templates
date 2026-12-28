@@ -2,6 +2,7 @@
 # pylint: skip-file
 """{{ project_description }}"""
 
+import tarfile
 from codecs import open
 from os import path
 
@@ -16,6 +17,11 @@ with open(path.join(HERE, "src", "{{ project_name }}", "__about__.py"), "r") as 
 LONG_DESCRIPTION = ""
 with open("README.md", "r", "utf-8") as f:
     LONG_DESCRIPTION = f.read()
+
+# Python 2.7 defaults to GNU tar headers, but PyPI requires pax format
+# for source distributions.
+tarfile.DEFAULT_FORMAT = tarfile.PAX_FORMAT
+tarfile.TarFile.format = tarfile.PAX_FORMAT
 
 setup(
     name=ABOUT["__title__"],
