@@ -1,3 +1,9 @@
+## 0.8.2 (2026-12-28)
+
+### Refactor
+
+- quote value for checkout (#251)
+
 ## 0.8.1 (2026-12-28)
 
 ### Refactor
