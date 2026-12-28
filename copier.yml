@@ -133,11 +133,17 @@ registry_url:
   default: https://upload.pypi.org/legacy/
   when: "{{ upload_registry and project_type != 'ignition'}}"
 
+publish_with_attestations:
+  type: bool
+  help: Enable support for PEP 740 attestations. Only works with PyPI and TestPyPI via Trusted Publishing.
+  default: yes
+  when: "{{ upload_registry and 'pypi.org' in registry_url and project_type != 'ignition' }}"
+
 registry_username:
   type: str
   help: The username to authenticate to the repository (package index) as.
   default: __token__
-  when: "{{ upload_registry and project_type != 'ignition' }}"
+  when: "{{ upload_registry and not publish_with_attestations and project_type != 'ignition' }}"
 
 # Copier metadata
 _min_copier_version: "9"
