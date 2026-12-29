@@ -4,7 +4,7 @@ Copier template collection for coatl-dev Ignition projects. This repo has no app
 
 ## Editing templates
 
-- Files under `ignition/`, `jython/`, and `python/` are copied verbatim unless their name ends in `.jinja` (Copier renders those). Conditional file/dir names use Jinja, e.g. `{% if upload_registry %}publish.yml{% endif %}.jinja` or `{% if use_sourcery %}.sourcery.yaml{% endif %}` — keep variable names in sync with `copier.yml`.
+- Files under `ignition/`, `jython/`, and `python/` are copied verbatim unless their name ends in `.jinja` (Copier renders those). Conditional file/dir names use Jinja, e.g. `{% if upload_pypi %}publish.yml{% endif %}.jinja` or `{% if use_sourcery %}.sourcery.yaml{% endif %}` — keep variable names in sync with `copier.yml`.
 - Generated projects target Python 2.7.18 (and Jython 2.7.3 for `jython`), while lint/typecheck tooling runs on Python 3.12. Do not introduce Python 3-only syntax in `src/` or Ignition `script-python/` code.
 - GitHub Actions `${{ ... }}` expressions collide with Jinja: escape them as `${% raw %}{{ ... }}{% endraw %}` as done in the template `ci.yml.jinja` / `publish.yml.jinja` files.
 - Keep tool configs (`tox.ini`, `.flake8`, `.isort.cfg`, `.pre-commit-config.yaml`, `ruff.toml`, `stubs/tox.ini`) consistent with the hook invocations; hooks pass explicit config paths (`--settings-file=tox.ini`, `--config=stubs/tox.ini`, etc.).
