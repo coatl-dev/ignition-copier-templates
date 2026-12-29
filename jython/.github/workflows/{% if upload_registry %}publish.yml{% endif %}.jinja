@@ -20,7 +20,7 @@ jobs:
         3.11
         3.12
       working-directory: stubs
-{% if 'pypi.org' in registry_url %}
+{% if publish_with_attestations %}
   pypi-publish-package:
     needs: [tox-package, tox-stubs]
     runs-on: ubuntu-latest
@@ -32,7 +32,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: {% raw %}${{ github.event.release.tag_name }}{% endraw %}
-          persist-credentials: false
+          persist-credentials: 'false'
 
       - name: Build and check package
         uses: coatl-dev/actions/pypi-upload@b3c36c73dc16c5ef69450c65c576ec21732ccc78 # v7.1.7
@@ -43,9 +43,8 @@ jobs:
       - name: Publish package to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
-          repository-url: '{{ registry_url }}'
-          attestations: '{% if publish_with_attestations %}true{% else %}false{% endif %}'
-          packages-dir: dist/
+          verbose: 'true'
+          verify-metadata: 'true'
 
   pypi-publish-stubs:
     needs: [tox-package, tox-stubs]
@@ -70,16 +69,13 @@ jobs:
       - name: Publish stubs to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
-          repository-url: '{{ registry_url }}'
-          attestations: '{% if publish_with_attestations %}true{% else %}false{% endif %}'
-          packages-dir: stubs/dist/
+          packages-dir: stubs/dist
 {% else %}
   pypi-publish-package:
     needs: [tox-package, tox-stubs]
     uses: coatl-dev/workflows/.github/workflows/pypi-upload.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
     with:
       python-version: '2.7'
-      url: '{{ registry_url }}'
       username: '{{ registry_username }}'
     secrets:
       password: ${% raw %}{{ secrets.SECRET_TOKEN_OR_PASSWORD }}{% endraw %}
@@ -89,7 +85,6 @@ jobs:
     uses: coatl-dev/workflows/.github/workflows/pypi-upload.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
     with:
       python-version: '3.12'
-      url: '{{ registry_url }}'
       username: '{{ registry_username }}'
       working-directory: 'stubs'
     secrets:
