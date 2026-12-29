@@ -1,3 +1,9 @@
+## 0.8.5 (2026-12-29)
+
+### Refactor
+
+- only publish to PyPI (#254)
+
 ## 0.8.4 (2026-12-29)
 
 ### Refactor
