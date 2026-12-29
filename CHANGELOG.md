@@ -1,3 +1,9 @@
+## 0.8.7 (2026-12-29)
+
+### Fix
+
+- update file name for publish workflows (#256)
+
 ## 0.8.6 (2026-12-29)
 
 ### Refactor
