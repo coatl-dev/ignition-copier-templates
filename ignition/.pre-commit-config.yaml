@@ -10,7 +10,7 @@ repos:
       - id: ssort
         files: ^ignition/script-python/
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
       - id: ruff-format
         files: ^ignition/script-python/
@@ -36,7 +36,7 @@ repos:
         files: ^ignition/script-python/
         types: [python]
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.20.1
+    rev: v4.21.2
     hooks:
       - id: commitizen
       - id: commitizen-branch
