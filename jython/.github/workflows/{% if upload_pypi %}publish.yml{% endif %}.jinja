@@ -67,7 +67,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: stubs/dist
-{% else %}
+{%- else %}
   pypi-publish-package:
     needs: [tox-package, tox-stubs]
     uses: coatl-dev/workflows/.github/workflows/pypi-upload.yml@fb09a4b9a0f071c947822b90fb94a6f1e39a66c3 # v7.1.9
