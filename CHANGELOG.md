@@ -1,3 +1,9 @@
+## 0.8.6 (2026-12-29)
+
+### Refactor
+
+- **jython**: use pypa/gh-action-pypi-publish defaults (#255)
+
 ## 0.8.5 (2026-12-29)
 
 ### Refactor
