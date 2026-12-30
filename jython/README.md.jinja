@@ -1,5 +1,10 @@
 # {{ project_name }}
 
+{% if upload_pypi -%}
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/{{ project_name }})](https://pypi.org/project/{{ project_name }}/)
+[![PyPI - Version](https://img.shields.io/pypi/v/{{ project_name }})](https://pypi.org/project/{{ project_name }}/)
+[![PyPI - Downloads](https://static.pepy.tech/badge/{{ project_name }})](https://pepy.tech/projects/{{ project_name }})
+{% endif -%}
 [![ci](https://github.com/{{ github_org }}/{{ github_repo }}/actions/workflows/ci.yml/badge.svg)](https://github.com/{{ github_org }}/{{ github_repo }}/actions/workflows/ci.yml)
 
 {{ project_description }}
