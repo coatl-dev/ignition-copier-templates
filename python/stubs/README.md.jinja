@@ -1,5 +1,11 @@
 # {{ project_name }}-stubs
 
+{% if upload_pypi -%}
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/{{ project_name }}-stubs)](https://pypi.org/project/{{ project_name }}-stubs/)
+[![PyPI - Version](https://img.shields.io/pypi/v/{{ project_name }}-stubs)](https://pypi.org/project/{{ project_name }}-stubs/)
+[![PyPI - Downloads](https://static.pepy.tech/badge/{{ project_name }}-stubs)](https://pepy.tech/projects/{{ project_name }}-stubs)
+
+{% endif -%}
 {{ project_description }}
 
 This package contains a collection of [stubs] generated using `mypy`'s
