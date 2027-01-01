@@ -1,3 +1,9 @@
+## 0.8.9 (2027-01-01)
+
+### Refactor
+
+- **templates**: autoupdate (#258)
+
 ## 0.8.8 (2026-12-30)
 
 ### Refactor
