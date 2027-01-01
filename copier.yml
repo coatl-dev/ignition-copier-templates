@@ -107,7 +107,7 @@ copyright_holder:
 copyright_year:
   type: str
   help: Copyright year(s)
-  default: 2026
+  default: 2027
   when: "{{ project_license not in ['Unlicense'] }}"
 
 project_inheritable:
