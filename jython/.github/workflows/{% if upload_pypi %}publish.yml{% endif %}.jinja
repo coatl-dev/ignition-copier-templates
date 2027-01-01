@@ -35,7 +35,7 @@ jobs:
           persist-credentials: 'false'
 
       - name: Build and check package
-        uses: coatl-dev/actions/pypi-upload@b3c36c73dc16c5ef69450c65c576ec21732ccc78 # v7.1.7
+        uses: coatl-dev/actions/pypi-upload@e2a9c52fcada50d03068355ebf1c7470eed3afec # v7.1.8
         with:
           python-version: '2.7'
           dry-run: 'true'
@@ -57,7 +57,7 @@ jobs:
           persist-credentials: 'false'
 
       - name: Build and check stubs package
-        uses: coatl-dev/actions/pypi-upload@b3c36c73dc16c5ef69450c65c576ec21732ccc78 # v7.1.7
+        uses: coatl-dev/actions/pypi-upload@e2a9c52fcada50d03068355ebf1c7470eed3afec # v7.1.8
         with:
           python-version: '3.12'
           working-directory: stubs
